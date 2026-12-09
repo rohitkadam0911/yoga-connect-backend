@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -30,21 +29,33 @@ app.use(
             if (
                 !origin ||
                 allowedOrigins.includes(origin) ||
-                /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?$/.test(origin) ||
-                /\.netlify\.app$/.test(origin)
+                /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?$/.test(origin) ||
+                /\.netlify\.app$/.test(origin) ||
+                /\.vercel\.app$/.test(origin) ||
+                /\.onrender\.com$/.test(origin)
             ) {
                 callback(null, true);
             } else {
                 callback(new Error("Not allowed by CORS"));
             }
         },
-        credentials: true
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"]
     })
 );
 
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
+
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Welcome to YogaConnect Backend API!",
+        status: "Server is running smoothly"
+    });
+});
 
 app.get("/health", (req, res) => {
     res.status(200).json({
