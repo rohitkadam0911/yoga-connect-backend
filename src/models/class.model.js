@@ -26,11 +26,14 @@ const classSchema = new Schema(
             type: String,
             enum: [
                 "Hatha Yoga",
+                "Vinyasa Yoga",
                 "Power Yoga",
-                "Meditation",
-                "Kids Yoga",
+                "Ashtanga Yoga",
+                "Relaxation Yoga",
                 "Prenatal Yoga",
-                "Pranayama"
+                "Meditation",
+                "Kundalini Yoga",
+                "Restorative Yoga",
             ],
             required: true
         },
