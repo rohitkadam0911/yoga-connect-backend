@@ -17,11 +17,14 @@ export const classValidator = [
         .withMessage("Category is required")
         .isIn([
             "Hatha Yoga",
-            "Power Yoga",
-            "Meditation",
-            "Kids Yoga",
-            "Prenatal Yoga",
-            "Pranayama"
+                "Vinyasa Yoga",
+                "Power Yoga",
+                "Ashtanga Yoga",
+                "Relaxation Yoga",
+                "Prenatal Yoga",
+                "Meditation",
+                "Kundalini Yoga",
+                "Restorative Yoga",
         ])
         .withMessage("Invalid category"),
 
